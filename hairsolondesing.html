@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>King & Queens Academy of Hair & Beauty</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96B;
+    --black: #0A0A0A;
+    --charcoal: #1A1A1A;
+    --white: #F5F0E8;
+    --cream: #EDE4D0;
+    --red: #8B1A1A;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    border: 1px solid var(--gold);
+    padding: 0.5rem 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10rem 4rem 6rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 900;
+    line-height: 0.9;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    letter-spacing: 0.15em;
+    color: var(--cream);
+    margin-bottom: 2rem;
+    opacity: 0.7;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--cream);
+    opacity: 0.75;
+    max-width: 380px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 1rem 2.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    padding: 1rem 2.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--black) 0%, transparent 40%),
+                linear-gradient(to right, var(--black) 0%, transparent 20%);
+    z-index: 1;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 12rem;
+    color: rgba(201,168,76,0.04);
+    white-space: nowrap;
+    letter-spacing: 0.1em;
+    z-index: 0;
+    user-select: none;
+  }
+
+  .hero-image-grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+    padding: 80px 2rem 2rem 4rem;
+    z-index: 0;
+  }
+
+  .hero-img-placeholder {
+    background: var(--charcoal);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-img-placeholder::after {
+    content: '✂';
+    font-size: 4rem;
+    color: rgba(201,168,76,0.15);
+  }
+
+  /* STATS */
+  .stats {
+    background: var(--charcoal);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+  }
+
+  .stat {
+    padding: 3rem 2rem;
+    border-right: 1px solid rgba(201,168,76,0.1);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .stat:last-child { border-right: none; }
+  .stat:hover { background: rgba(201,168,76,0.04); }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cream);
+    opacity: 0.6;
+  }
+
+  /* ABOUT */
+  .about {
+    padding: 8rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .section-tag {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .about-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--cream);
+    opacity: 0.75;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 500px;
+  }
+
+  .about-card {
+    position: absolute;
+    background: var(--charcoal);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .about-card:nth-child(1) {
+    top: 0; left: 0;
+    width: 70%; height: 65%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8rem;
+    color: rgba(201,168,76,0.1);
+  }
+
+  .about-card:nth-child(2) {
+    bottom: 0; right: 0;
+    width: 55%;
+    padding: 2rem;
+  }
+
+  .about-card-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+  }
+
+  .about-card-text {
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream);
+    opacity: 0.6;
+  }
+
+  /* SERVICES */
+  .services {
+    background: var(--charcoal);
+    padding: 8rem 5rem;
+  }
+
+  .services-header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .service-card {
+    background: var(--charcoal);
+    padding: 3rem 2.5rem;
+    transition: background 0.4s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.4s;
+  }
+
+  .service-card:hover { background: #1f1f1f; }
+  .service-card:hover::after { width: 100%; }
+
+  .service-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--white);
+  }
+
+  .service-desc {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--cream);
+    opacity: 0.6;
+    font-weight: 300;
+  }
+
+  .service-price {
+    margin-top: 1.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+  }
+
+  /* ACADEMY */
+  .academy {
+    padding: 8rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .course-list {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .course-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .course-item:hover { padding-left: 0.5rem; }
+
+  .course-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+  }
+
+  .course-badge {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+  }
+
+  .academy-highlight {
+    background: var(--charcoal);
+    border-left: 3px solid var(--gold);
+    padding: 2rem 2rem 2rem 2.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .academy-highlight p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--cream);
+    opacity: 0.75;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  /* REVIEWS */
+  .reviews {
+    background: var(--charcoal);
+    padding: 8rem 5rem;
+  }
+
+  .reviews-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .rating-display {
+    text-align: right;
+  }
+
+  .rating-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .rating-stars {
+    color: var(--gold);
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+  }
+
+  .rating-count {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    opacity: 0.5;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .review-card {
+    background: var(--black);
+    border: 1px solid rgba(201,168,76,0.1);
+    padding: 2rem;
+    position: relative;
+  }
+
+  .review-card::before {
+    content: '"';
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: rgba(201,168,76,0.08);
+    line-height: 1;
+  }
+
+  .review-stars {
+    color: var(--gold);
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .review-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--cream);
+    opacity: 0.7;
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .reviewer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .reviewer-meta {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-top: 0.2rem;
+  }
+
+  /* CONTACT */
+  .contact {
+    padding: 8rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .contact-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .contact-icon {
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    color: var(--gold);
+  }
+
+  .contact-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .contact-value {
+    font-size: 1rem;
+    color: var(--cream);
+    opacity: 0.8;
+    line-height: 1.6;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    opacity: 0.8;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    background: var(--charcoal);
+    border: 1px solid rgba(201,168,76,0.15);
+    color: var(--white);
+    padding: 0.9rem 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .form-select option { background: var(--charcoal); }
+
+  .form-textarea { resize: vertical; min-height: 100px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 3rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-logo span {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--cream);
+    opacity: 0.5;
+    margin-top: 0.2rem;
+    font-weight: 300;
+  }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--cream);
+    opacity: 0.35;
+    letter-spacing: 0.1em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream);
+    opacity: 0.45;
+    text-decoration: none;
+    transition: opacity 0.3s;
+  }
+
+  .footer-links a:hover { opacity: 1; color: var(--gold); }
+
+  /* DIVIDER */
+  .gold-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin: 1.5rem 0;
+  }
+
+  /* LGBTQ BADGE */
+  .badges {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .badge {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--cream);
+    opacity: 0.7;
+  }
+
+  /* BOOKING MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: var(--charcoal);
+    border: 1px solid rgba(201,168,76,0.25);
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: fadeUp 0.35s ease;
+  }
+
+  .modal-header {
+    padding: 2rem 2.5rem 1.5rem;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .modal-title em { font-style: italic; color: var(--gold); }
+
+  .modal-close {
+    background: none;
+    border: none;
+    color: var(--cream);
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+    line-height: 1;
+    padding: 0;
+  }
+
+  .modal-close:hover { opacity: 1; }
+
+  .modal-body { padding: 2rem 2.5rem; }
+
+  .booking-form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .booking-steps {
+    display: flex;
+    gap: 0;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .step {
+    flex: 1;
+    padding: 0.6rem;
+    text-align: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--cream);
+    opacity: 0.4;
+    border-right: 1px solid rgba(201,168,76,0.15);
+    transition: all 0.3s;
+  }
+
+  .step:last-child { border-right: none; }
+  .step.active { background: rgba(201,168,76,0.1); color: var(--gold); opacity: 1; }
+  .step.done { color: var(--gold); opacity: 0.6; }
+
+  .booking-success {
+    display: none;
+    text-align: center;
+    padding: 2rem 0;
+  }
+
+  .booking-success.active { display: block; }
+
+  .success-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .success-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .success-msg {
+    font-size: 1rem;
+    color: var(--cream);
+    opacity: 0.7;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .time-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+
+  .time-slot {
+    padding: 0.6rem 0.3rem;
+    text-align: center;
+    border: 1px solid rgba(201,168,76,0.15);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    color: var(--cream);
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--black);
+  }
+
+  .time-slot:hover { border-color: var(--gold); color: var(--gold); }
+  .time-slot.selected { background: var(--gold); color: var(--black); border-color: var(--gold); font-weight: 600; }
+  .time-slot.unavailable { opacity: 0.25; cursor: not-allowed; text-decoration: line-through; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * {
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero-title { animation-delay: 0.25s; }
+  .hero-subtitle { animation-delay: 0.35s; }
+  .hero-desc { animation-delay: 0.45s; }
+  .hero-btns { animation-delay: 0.55s; }
+  .badges { animation-delay: 0.65s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 7rem 2rem 4rem; }
+    .hero-right { display: none; }
+
+    .stats { grid-template-columns: repeat(2, 1fr); }
+
+    .about, .academy, .contact {
+      grid-template-columns: 1fr;
+      padding: 5rem 2rem;
+      gap: 3rem;
+    }
+
+    .services { padding: 5rem 2rem; }
+    .services-grid { grid-template-columns: 1fr; }
+
+    .reviews { padding: 5rem 2rem; }
+    .reviews-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .reviews-grid { grid-template-columns: 1fr; }
+
+    footer { flex-direction: column; gap: 1.5rem; padding: 2rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">King & Queens</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#prices">Prices</a></li>
+    <li><a href="#academy">Academy</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#" onclick="openBooking();return false;" class="nav-cta">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Est. Butwal, Nepal</p>
+    <h1 class="hero-title">King &<br><em>Queens</em></h1>
+    <p class="hero-subtitle">Academy of Hair & Beauty</p>
+    <p class="hero-desc">Butwal's premier barbershop and professional beauty academy — where world-class craft meets a warm, welcoming environment.</p>
+    <div class="hero-btns">
+      <a href="#" onclick="openBooking();return false;" class="btn-primary">Book Appointment</a>
+      <a href="#academy" class="btn-secondary">Join Academy</a>
+    </div>
+    <div class="badges">
+      <span class="badge">LGBTQ+ Friendly</span>
+      <span class="badge">4.9 ★ Google</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <p class="hero-bg-text">HAIR · BEAUTY</p>
+    <div class="hero-image-grid">
+      <div class="hero-img-placeholder"></div>
+      <div class="hero-img-placeholder"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">4.9</div>
+    <div class="stat-label">Google Rating</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">152+</div>
+    <div class="stat-label">Happy Reviews</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Satisfaction Guaranteed</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">Pro</div>
+    <div class="stat-label">Certified Instructors</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <p class="section-tag">Our Story</p>
+    <h2 class="section-title">Born in <em>Butwal,</em><br>Built with Passion</h2>
+    <div class="gold-divider"></div>
+    <p class="about-text">King & Queens was founded in 2023 by two passionate friends — <strong style="color:var(--gold);">Shisher Thapa Chhetri</strong> and <strong style="color:var(--gold);">Sachine Rana</strong> — with a simple vision: to bring world-class hair and beauty to the heart of Butwal.</p>
+    <p class="about-text">Since opening, the response from the community has been overwhelming. Young people especially have embraced the shop for its professional quality, chill atmosphere, and genuine passion for the craft. With a 4.9-star rating and a growing academy, King & Queens has quickly become one of Butwal's most loved destinations for style.</p>
+    <p class="about-text" style="font-style:italic; opacity:0.5;"><!-- You can add more about your journey here — awards, milestones, future plans, etc. --></p>
+
+    <div style="display:flex; gap:2rem; margin-top:2rem; flex-wrap:wrap;">
+      <div style="border-left:2px solid var(--gold); padding-left:1rem;">
+        <div style="font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--white);">Shisher Thapa Chhetri</div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:0.7rem; letter-spacing:0.25em; color:var(--gold); margin-top:0.2rem;">Co-Owner & Founder</div>
+      </div>
+      <div style="border-left:2px solid var(--gold); padding-left:1rem;">
+        <div style="font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--white);">Sachine Rana</div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:0.7rem; letter-spacing:0.25em; color:var(--gold); margin-top:0.2rem;">Co-Owner & Founder</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <div class="about-card">✂</div>
+    <div class="about-card">
+      <div class="about-card-num">Est. 2023</div>
+      <div class="about-card-text">Founded in Butwal</div>
+      <div style="margin-top:1rem; height: 1px; background: rgba(201,168,76,0.2);"></div>
+      <div style="margin-top:1rem;">
+        <div class="about-card-num" style="font-size:1.4rem;">10 AM – 8 PM</div>
+        <div class="about-card-text">Open Daily · Kalikanagar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <p class="section-tag" style="justify-content:center;">What We Offer</p>
+    <h2 class="section-title" style="font-size:clamp(2rem,3vw,3rem);">Our <em>Services</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card" onclick="openBooking()" style="cursor:pointer;">
+      <span class="service-icon">✂</span>
+      <div class="service-name">Classic Haircut</div>
+      <div class="service-desc">Precision cuts tailored to your face shape and style preferences by our expert barbers.</div>
+      <div class="service-price">Book Now →</div>
+    </div>
+    <div class="service-card" onclick="openBooking()" style="cursor:pointer;">
+      <span class="service-icon">🪒</span>
+      <div class="service-name">Shave & Grooming</div>
+      <div class="service-desc">Traditional straight razor shaves, beard shaping, and full grooming treatments.</div>
+      <div class="service-price">Book Now →</div>
+    </div>
+    <div class="service-card" onclick="openBooking()" style="cursor:pointer;">
+      <span class="service-icon">💇</span>
+      <div class="service-name">Hair Styling</div>
+      <div class="service-desc">From textured fades to clean tapers — modern styles executed with professional precision.</div>
+      <div class="service-price">Book Now →</div>
+    </div>
+    <div class="service-card" onclick="openBooking()" style="cursor:pointer;">
+      <span class="service-icon">🎓</span>
+      <div class="service-name">Barbering Course</div>
+      <div class="service-desc">Professional certification training in barbering with hands-on practical sessions.</div>
+      <div class="service-price">Enroll →</div>
+    </div>
+    <div class="service-card" onclick="openBooking()" style="cursor:pointer;">
+      <span class="service-icon">💄</span>
+      <div class="service-name">Beauty Training</div>
+      <div class="service-desc">Comprehensive beauty courses covering skincare, makeup, and salon techniques.</div>
+      <div class="service-price">Enroll →</div>
+    </div>
+    <div class="service-card" onclick="openBooking()" style="cursor:pointer;">
+      <span class="service-icon">🌟</span>
+      <div class="service-name">Free Trial Cuts</div>
+      <div class="service-desc">As part of our academy programme, we offer complimentary haircuts by our trainees.</div>
+      <div class="service-price">Learn More →</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE LIST -->
+<section id="prices" style="padding:6rem 5rem; background:var(--black);">
+  <div style="text-align:center; margin-bottom:4rem;">
+    <p class="section-tag" style="justify-content:center;">Transparent Pricing</p>
+    <h2 class="section-title" style="font-size:clamp(2rem,3vw,3rem);">Our <em>Price List</em></h2>
+    <p style="font-size:0.95rem; color:var(--cream); opacity:0.5; margin-top:0.75rem; font-style:italic; font-family:'Cormorant Garamond',serif;">Hover over a service to reveal the price ✦</p>
+  </div>
+
+  <div style="max-width:720px; margin:0 auto; border:1px solid rgba(201,168,76,0.15); overflow:hidden;">
+
+    <!-- Table Header -->
+    <div style="background:rgba(201,168,76,0.08); padding:0.9rem 2rem; display:flex; justify-content:space-between; border-bottom:1px solid rgba(201,168,76,0.15);">
+      <span style="font-family:'Bebas Neue',sans-serif; font-size:0.75rem; letter-spacing:0.3em; color:var(--gold);">SERVICE</span>
+      <span style="font-family:'Bebas Neue',sans-serif; font-size:0.75rem; letter-spacing:0.3em; color:var(--gold);">STARTING FROM</span>
+    </div>
+
+    <!-- Rows with animated counter -->
+    <div class="price-row" data-price="350" style="display:flex; justify-content:space-between; align-items:center; padding:1.5rem 2rem; border-bottom:1px solid rgba(201,168,76,0.08); cursor:default; transition:background 0.3s;">
+      <div>
+        <div style="font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--white);">✂ Haircut</div>
+        <div style="font-size:0.8rem; color:var(--cream); opacity:0.45; margin-top:0.2rem;">Classic & styled cuts by expert barbers</div>
+      </div>
+      <div class="price-display" style="font-family:'Bebas Neue',sans-serif; font-size:1.6rem; color:var(--gold); min-width:90px; text-align:right; transition:all 0.2s;">Rs. —</div>
+    </div>
+
+    <div class="price-row" data-price="1500" style="display:flex; justify-content:space-between; align-items:center; padding:1.5rem 2rem; border-bottom:1px solid rgba(201,168,76,0.08); cursor:default; transition:background 0.3s;">
+      <div>
+        <div style="font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--white);">🎨 Hair Colouring</div>
+        <div style="font-size:0.8rem; color:var(--cream); opacity:0.45; margin-top:0.2rem;">Full colour, highlights & creative tones</div>
+      </div>
+      <div class="price-display" style="font-family:'Bebas Neue',sans-serif; font-size:1.6rem; color:var(--gold); min-width:90px; text-align:right; transition:all 0.2s;">Rs. —</div>
+    </div>
+
+    <div class="price-row" data-price="1500" style="display:flex; justify-content:space-between; align-items:center; padding:1.5rem 2rem; border-bottom:1px solid rgba(201,168,76,0.08); cursor:default; transition:background 0.3s;">
+      <div>
+        <div style="font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--white);">💫 Hair Perm</div>
+        <div style="font-size:0.8rem; color:var(--cream); opacity:0.45; margin-top:0.2rem;">Volume, texture & wave treatments</div>
+      </div>
+      <div class="price-display" style="font-family:'Bebas Neue',sans-serif; font-size:1.6rem; color:var(--gold); min-width:90px; text-align:right; transition:all 0.2s;">Rs. —</div>
+    </div>
+
+    <div class="price-row" data-price="3000" style="display:flex; justify-content:space-between; align-items:center; padding:1.5rem 2rem; cursor:default; transition:background 0.3s;">
+      <div>
+        <div style="font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--white);">〰️ Hair Straight / Curly</div>
+        <div style="font-size:0.8rem; color:var(--cream); opacity:0.45; margin-top:0.2rem;">Smoothing, straightening & curling treatments</div>
+      </div>
+      <div class="price-display" style="font-family:'Bebas Neue',sans-serif; font-size:1.6rem; color:var(--gold); min-width:90px; text-align:right; transition:all 0.2s;">Rs. —</div>
+    </div>
+
+    <!-- Footer note -->
+    <div style="background:rgba(201,168,76,0.05); border-top:1px solid rgba(201,168,76,0.12); padding:0.9rem 2rem; text-align:center;">
+      <span style="font-size:0.78rem; color:var(--cream); opacity:0.4; font-style:italic; font-family:'Cormorant Garamond',serif;">Starting rates — final price may vary based on hair length & complexity.</span>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:2.5rem;">
+    <button onclick="openBooking()" class="btn-primary" style="border:none; cursor:pointer; font-size:0.9rem;">Book an Appointment →</button>
+  </div>
+</section>
+
+<script>
+  // Animated price counter on hover
+  document.querySelectorAll('.price-row').forEach(row => {
+    let animating = false;
+    let intervalId = null;
+
+    row.addEventListener('mouseenter', () => {
+      row.style.background = 'rgba(201,168,76,0.05)';
+      const priceEl = row.querySelector('.price-display');
+      const target = parseInt(row.getAttribute('data-price'));
+      if (animating) return;
+      animating = true;
+      let count = 0;
+      const step = Math.ceil(target / 25);
+      intervalId = setInterval(() => {
+        count += step;
+        if (count >= target) {
+          count = target;
+          clearInterval(intervalId);
+          animating = false;
+        }
+        priceEl.textContent = 'Rs. ' + count.toLocaleString();
+      }, 18);
+    });
+
+    row.addEventListener('mouseleave', () => {
+      row.style.background = 'transparent';
+      clearInterval(intervalId);
+      animating = false;
+      row.querySelector('.price-display').textContent = 'Rs. —';
+    });
+  });
+</script>
+
+<!-- ACADEMY -->
+<section class="academy" id="academy">
+  <div>
+    <p class="section-tag">Professional Training</p>
+    <h2 class="section-title">The <em>Academy</em></h2>
+    <div class="gold-divider"></div>
+    <p class="about-text">Become a certified barber or beauty professional at Nepal's most welcoming training academy. Our instructors bring real-world expertise and a passion for teaching.</p>
+    <div class="course-list">
+      <div class="course-item">
+        <span class="course-name">Professional Barbering</span>
+        <span class="course-badge">Certification</span>
+      </div>
+      <div class="course-item">
+        <span class="course-name">Hair Styling & Cutting</span>
+        <span class="course-badge">Course</span>
+      </div>
+      <div class="course-item">
+        <span class="course-name">Beard & Shave Artistry</span>
+        <span class="course-badge">Course</span>
+      </div>
+      <div class="course-item">
+        <span class="course-name">Beauty & Skincare</span>
+        <span class="course-badge">Certification</span>
+      </div>
+      <div class="course-item">
+        <span class="course-name">Salon Management</span>
+        <span class="course-badge">Advanced</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="academy-highlight">
+      <p>"Worldclass professional academy for learning barber skill. Did not expect such a friendly and chill vibe. If someone is looking for learning barbering skill, would recommend this place for sure."</p>
+      <div style="margin-top:1rem; font-family:'Bebas Neue',sans-serif; font-size:0.7rem; letter-spacing:0.3em; color:var(--gold);">— Rita Chaudhary, Student</div>
+    </div>
+    <div style="margin-top:2rem; padding:2rem; border:1px solid rgba(201,168,76,0.15);">
+      <div class="stat-num" style="font-size:2rem;">Ready to Start?</div>
+      <p style="margin-top:0.5rem; font-size:0.9rem; color:var(--cream); opacity:0.6; font-weight:300; line-height:1.6;">Call us or visit our academy at Kalikanagar, Butwal to learn about our next intake.</p>
+      <a href="tel:9806983814" class="btn-primary" style="display:inline-block; margin-top:1.5rem; font-size:0.85rem;">📞 980-6983814</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-header">
+    <div>
+      <p class="section-tag">What People Say</p>
+      <h2 class="section-title" style="font-size:clamp(2rem,3vw,3rem);">Customer <em>Reviews</em></h2>
+    </div>
+    <div class="rating-display">
+      <div class="rating-num">4.9</div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-count">152 Google Reviews</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Worldclass professional academy for learning barber skill. Did not expect such a friendly and chill vibe. Would recommend this place for sure.</p>
+      <div class="reviewer-name">Rita Chaudhary</div>
+      <div class="reviewer-meta">2 months ago</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">My experience in Kings and Queens Academy is very nice. Barber instructors are also very friendly and chill. I highly recommend this place! 💈</p>
+      <div class="reviewer-name">Isman Singjali</div>
+      <div class="reviewer-meta">1 month ago</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Best barbershop and barber academy too — professional barbers here. Trust me this place is so professional but why underrated?!</p>
+      <div class="reviewer-name">Aarush Khati</div>
+      <div class="reviewer-meta">2 months ago</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Thanks for the free haircut service and friendly environment. I am fully satisfied. The team here is truly exceptional!</p>
+      <div class="reviewer-name">Verified Customer</div>
+      <div class="reviewer-meta">6 months ago</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Amazing atmosphere and highly skilled barbers. The training courses are excellent too — learned so much in a short time.</p>
+      <div class="reviewer-name">Academy Graduate</div>
+      <div class="reviewer-meta">Recent</div>
+    </div>
+    <div class="review-card" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:4rem; color:rgba(201,168,76,0.2); line-height:1;">152</div>
+      <div style="font-size:0.8rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--cream); opacity:0.5; margin-top:0.5rem;">Total Reviews</div>
+      <a href="https://maps.google.com" target="_blank" style="margin-top:1.5rem; font-family:'Bebas Neue',sans-serif; font-size:0.75rem; letter-spacing:0.25em; color:var(--gold); text-decoration:none; border:1px solid rgba(201,168,76,0.3); padding:0.5rem 1rem;">Read on Google →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div>
+    <p class="section-tag">Get In Touch</p>
+    <h2 class="section-title">Visit <em>Us</em></h2>
+    <div class="gold-divider"></div>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">11 Kalikanagar, Butwal 32907<br>Located in: Nabil Bank Ltd. — Kalikanagar Branch</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value"><a href="tel:9806983814" style="color:inherit; text-decoration:none;">980-6983814</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Hours</div>
+          <div class="contact-value">Open Daily<br>10:00 AM – 8:00 PM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p style="font-family:'Bebas Neue',sans-serif; font-size:0.75rem; letter-spacing:0.3em; color:var(--gold); margin-bottom:1.5rem;">Send Us a Message</p>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input type="tel" class="form-input" placeholder="Your number">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Interested In</label>
+        <select class="form-select">
+          <option value="">Select a service</option>
+          <option>Haircut / Grooming</option>
+          <option>Barbering Course</option>
+          <option>Beauty Training</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-textarea" placeholder="Tell us how we can help..."></textarea>
+      </div>
+      <button onclick="alert('Thank you! We will contact you shortly. Call us directly at 980-6983814.')" class="btn-primary" style="border:none; cursor:pointer; text-align:center; width:100%; font-size:0.9rem;">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Book an <em>Appointment</em></div>
+        <div style="font-size:0.8rem; letter-spacing:0.2em; color:var(--cream); opacity:0.5; margin-top:0.3rem; font-family:'Bebas Neue',sans-serif;">KING & QUEENS · BUTWAL</div>
+      </div>
+      <button class="modal-close" onclick="closeBooking()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="booking-steps">
+        <div class="step active" id="step1-ind">1. SERVICE</div>
+        <div class="step" id="step2-ind">2. DATE & TIME</div>
+        <div class="step" id="step3-ind">3. YOUR INFO</div>
+      </div>
+      <!-- STEP 1 -->
+      <div id="step1" class="booking-form">
+        <div class="form-group">
+          <label class="form-label">Select Service</label>
+          <select class="form-select" id="b-service">
+            <option value="">Choose a service...</option>
+            <optgroup label="Barbershop">
+              <option>Classic Haircut</option>
+              <option>Shave & Grooming</option>
+              <option>Hair Styling</option>
+              <option>Beard Shaping</option>
+            </optgroup>
+            <optgroup label="Academy Enrolment">
+              <option>Professional Barbering Course</option>
+              <option>Hair Styling & Cutting Course</option>
+              <option>Beauty & Skincare Course</option>
+              <option>Salon Management Course</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Any Special Requests?</label>
+          <textarea class="form-textarea" id="b-notes" placeholder="e.g. specific style, first-time visit..." style="min-height:70px;"></textarea>
+        </div>
+        <button class="btn-primary" onclick="goStep(2)" style="border:none;cursor:pointer;width:100%;font-size:0.9rem;margin-top:0.5rem;">Continue →</button>
+      </div>
+      <!-- STEP 2 -->
+      <div id="step2" class="booking-form" style="display:none;">
+        <div class="form-group">
+          <label class="form-label">Select Date</label>
+          <input type="date" class="form-input" id="b-date" min="">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Select Time</label>
+          <div class="time-grid">
+            <div class="time-slot" onclick="selectTime(this)">10:00 AM</div>
+            <div class="time-slot" onclick="selectTime(this)">10:30 AM</div>
+            <div class="time-slot unavailable">11:00 AM</div>
+            <div class="time-slot" onclick="selectTime(this)">11:30 AM</div>
+            <div class="time-slot" onclick="selectTime(this)">12:00 PM</div>
+            <div class="time-slot unavailable">12:30 PM</div>
+            <div class="time-slot" onclick="selectTime(this)">1:00 PM</div>
+            <div class="time-slot" onclick="selectTime(this)">1:30 PM</div>
+            <div class="time-slot" onclick="selectTime(this)">2:00 PM</div>
+            <div class="time-slot unavailable">2:30 PM</div>
+            <div class="time-slot" onclick="selectTime(this)">3:00 PM</div>
+            <div class="time-slot" onclick="selectTime(this)">3:30 PM</div>
+            <div class="time-slot" onclick="selectTime(this)">4:00 PM</div>
+            <div class="time-slot" onclick="selectTime(this)">4:30 PM</div>
+            <div class="time-slot unavailable">5:00 PM</div>
+            <div class="time-slot" onclick="selectTime(this)">5:30 PM</div>
+            <div class="time-slot" onclick="selectTime(this)">6:00 PM</div>
+            <div class="time-slot" onclick="selectTime(this)">6:30 PM</div>
+            <div class="time-slot" onclick="selectTime(this)">7:00 PM</div>
+            <div class="time-slot" onclick="selectTime(this)">7:30 PM</div>
+          </div>
+          <p style="font-size:0.75rem;color:var(--cream);opacity:0.4;margin-top:0.5rem;font-style:italic;">Greyed slots are already booked. Open 10 AM – 8 PM daily.</p>
+        </div>
+        <div style="display:flex;gap:1rem;margin-top:0.5rem;">
+          <button class="btn-secondary" onclick="goStep(1)" style="border-color:rgba(201,168,76,0.3);cursor:pointer;flex:1;font-size:0.85rem;">← Back</button>
+          <button class="btn-primary" onclick="goStep(3)" style="border:none;cursor:pointer;flex:2;font-size:0.9rem;">Continue →</button>
+        </div>
+      </div>
+      <!-- STEP 3 -->
+      <div id="step3" class="booking-form" style="display:none;">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" id="b-name" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" class="form-input" id="b-phone" placeholder="98XXXXXXXX">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email (Optional)</label>
+          <input type="email" class="form-input" id="b-email" placeholder="your@email.com">
+        </div>
+        <div style="background:var(--black);border:1px solid rgba(201,168,76,0.15);padding:1.2rem 1.5rem;margin-top:0.5rem;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:0.7rem;letter-spacing:0.3em;color:var(--gold);margin-bottom:0.75rem;">BOOKING SUMMARY</div>
+          <div id="summaryContent" style="font-size:0.9rem;color:var(--cream);opacity:0.75;line-height:2;font-weight:300;"></div>
+        </div>
+        <div style="display:flex;gap:1rem;margin-top:0.5rem;">
+          <button class="btn-secondary" onclick="goStep(2)" style="border-color:rgba(201,168,76,0.3);cursor:pointer;flex:1;font-size:0.85rem;">← Back</button>
+          <button class="btn-primary" onclick="submitBooking()" style="border:none;cursor:pointer;flex:2;font-size:0.9rem;">Confirm Booking ✓</button>
+        </div>
+      </div>
+      <!-- SUCCESS -->
+      <div class="booking-success" id="bookingSuccess">
+        <div class="success-icon">✂️</div>
+        <div class="success-title">You're Booked!</div>
+        <p class="success-msg">Thank you! Your appointment request has been received.<br>We'll confirm via phone shortly.<br><br>
+          <strong style="color:var(--gold);">King & Queens · 980-6983814</strong><br>11 Kalikanagar, Butwal
+        </p>
+        <button class="btn-primary" onclick="closeBooking()" style="border:none;cursor:pointer;margin-top:2rem;font-size:0.85rem;">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    King & Queens
+    <span>Academy of Hair & Beauty · Butwal, Nepal</span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#academy">Academy</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 King & Queens Academy</div>
+</footer>
+
+<script>
+  // Set min date to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('b-date').min = today;
+  document.getElementById('b-date').value = today;
+
+  let selectedTime = '';
+
+  function openBooking() {
+    document.getElementById('bookingModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    goStep(1);
+  }
+
+  function closeBooking() {
+    document.getElementById('bookingModal').classList.remove('active');
+    document.body.style.overflow = '';
+    document.getElementById('bookingSuccess').classList.remove('active');
+    document.querySelectorAll('.booking-form').forEach(f => f.style.display = 'none');
+    document.getElementById('step1').style.display = 'flex';
+    selectedTime = '';
+    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+  }
+
+  // Close on overlay click
+  document.getElementById('bookingModal').addEventListener('click', function(e) {
+    if (e.target === this) closeBooking();
+  });
+
+  function goStep(n) {
+    const svc = document.getElementById('b-service').value;
+    if (n === 2 && !svc) { alert('Please select a service first.'); return; }
+    if (n === 3 && !selectedTime) { alert('Please select a time slot.'); return; }
+    if (n === 3) {
+      const date = document.getElementById('b-date').value;
+      const dateStr = date ? new Date(date).toLocaleDateString('en-NP', {weekday:'long',year:'numeric',month:'long',day:'numeric'}) : 'Not selected';
+      document.getElementById('summaryContent').innerHTML =
+        `<div>📋 <strong>Service:</strong> ${svc}</div>
+         <div>📅 <strong>Date:</strong> ${dateStr}</div>
+         <div>🕐 <strong>Time:</strong> ${selectedTime}</div>`;
+    }
+    [1,2,3].forEach(i => {
+      document.getElementById('step'+i).style.display = i===n ? 'flex' : 'none';
+      const ind = document.getElementById('step'+i+'-ind');
+      ind.className = 'step' + (i===n?' active':i<n?' done':'');
+    });
+    document.getElementById('bookingSuccess').classList.remove('active');
+  }
+
+  function selectTime(el) {
+    if (el.classList.contains('unavailable')) return;
+    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedTime = el.textContent;
+  }
+
+  function submitBooking() {
+    const name = document.getElementById('b-name').value.trim();
+    const phone = document.getElementById('b-phone').value.trim();
+    if (!name) { alert('Please enter your name.'); return; }
+    if (!phone) { alert('Please enter your phone number.'); return; }
+    [1,2,3].forEach(i => { document.getElementById('step'+i).style.display = 'none'; });
+    document.getElementById('bookingSuccess').classList.add('active');
+  }
+</script>
+</body>
+</html>
